@@ -1,3 +1,5 @@
+PROJECT_NAME := $name$
+
 .PHONY: info lint compile test int-test build docker-build
 
 info:
@@ -12,11 +14,11 @@ info:
 lint-tf:
 	@echo "Linting Terraform files"
 	@terraform fmt -recursive terraform/
-	@if [ -n "$(CODEBUILD_CI)" ] &&  [ -n "$$(git diff-index --name-only HEAD -- terraform/)" ]; then echo "Terraform files not linted! \n $$(git diff-index --name-only HEAD --)"; exit 1 ; fi
+	@if [ -n "\$(CODEBUILD_CI)" ] &&  [ -n "\$\$(git diff-index --name-only HEAD -- terraform/)" ]; then echo "Terraform files not linted! \n \$\$(git diff-index --name-only HEAD --)"; exit 1 ; fi
 
 lint:
-	@if [ -z "$(CODEBUILD_CI)" ]; then sbt scalafixAll && sbt scalafmtAll scalafmtSbt ; else sbt "scalafixAll --check" && sbt scalafmtCheckAll scalafmtSbtCheck; fi
-	@if [ -z "$(CODEBUILD_CI)" ]; then $(MAKE) lint-tf; fi
+	@if [ -z "\$(CODEBUILD_CI)" ]; then sbt scalafixAll && sbt scalafmtAll scalafmtSbt ; else sbt "scalafixAll --check" && sbt scalafmtCheckAll scalafmtSbtCheck; fi
+	@if [ -z "\$(CODEBUILD_CI)" ]; then \$(MAKE) lint-tf; fi
 
 compile: lint
 	@sbt "clean;compile"
