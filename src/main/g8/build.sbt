@@ -1,7 +1,7 @@
-ThisBuild / version           := "0.1.0"
-ThisBuild / scalaVersion      := "3.8.1"
+ThisBuild / version           := "$version$"
+ThisBuild / scalaVersion      := "$scala_version$"
 ThisBuild / versionScheme     := Some("early-semver")
-ThisBuild / organization      := "com.github"
+ThisBuild / organization      := "$organization$"
 ThisBuild / semanticdbEnabled := true
 ThisBuild / semanticdbVersion := scalafixSemanticdb.revision
 ThisBuild / scalacOptions += "-Wunused:imports"
@@ -21,8 +21,6 @@ val awsSdk         = "2.41.20"
 val scalatest      = "3.2.19"
 val testContainers = "0.44.1"
 val scalamock      = "7.5.5"
-val http4s         = "0.23.33"
-val http4sBlaze    = "0.23.17"
 
 val applicationDependencies = Seq(
     "org.apache.kafka"                       % "kafka-streams"            % kafka,
@@ -38,9 +36,6 @@ val applicationDependencies = Seq(
     "software.amazon.awssdk" % "imds"                     % awsSdk,
     "software.amazon.awssdk" % "apache-client"            % awsSdk,
     "io.confluent"           % "kafka-streams-avro-serde" % confluentKafka,
-    "org.http4s"            %% "http4s-dsl"               % http4s,
-    "org.http4s"            %% "http4s-blaze-server"      % http4sBlaze,
-    "org.http4s"            %% "http4s-circe"             % http4s,
     "org.scalatest"         %% "scalatest"                % scalatest % "test",
     "org.apache.kafka"       % "kafka-streams-test-utils" % kafka     % "test",
     "org.scalamock"         %% "scalamock"                % scalamock % "test"
@@ -56,16 +51,16 @@ val integrationTestDependencies = Seq(
 
 lazy val root = (project in file("."))
     .settings(
-        name                       := $name$,
-        assembly / mainClass       := Some("com.github.MainApplication"),
-        assembly / assemblyJarName := $name$.value + "-assembly.jar",
+        name                       := "$name$",
+        assembly / mainClass       := Some("$package$.MainApplication"),
+        assembly / assemblyJarName := "$name$-assembly.jar",
         publish / skip             := true,
         libraryDependencies ++= applicationDependencies
     )
 
 lazy val integration = (project in file("it"))
     .settings(
-        name           := $name$ + "-it",
+        name           := "$name$-it",
         publish / skip := true,
         libraryDependencies ++= integrationTestDependencies
     )
