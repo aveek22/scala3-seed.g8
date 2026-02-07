@@ -1,0 +1,14 @@
+@startuml 01-sample-diagram
+!theme mars
+skinparam BackgroundColor #FEFEFE
+
+component "Component A" as A #LightBlue
+component "Component B" as B #LightGreen
+
+note right of A #LightYellow
+  This is a __note__ for **Component A**.
+end note
+
+A --> B : "Depends on"
+
+@enduml
