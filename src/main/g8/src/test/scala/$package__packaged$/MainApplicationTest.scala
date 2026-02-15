@@ -3,7 +3,7 @@ package $package$
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
-class MainApplicationSpec extends AnyFlatSpec with Matchers:
+class MainApplicationTest extends AnyFlatSpec with Matchers:
 
     "MainApplication" should "have a main method" in {
         // This is a simple test to demonstrate the test structure

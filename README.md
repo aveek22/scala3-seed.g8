@@ -1,30 +1,6 @@
 # scala3-seed.g8
 
-An opinionated Scala 3 Giter8 template for modern Scala applications with batteries included.
-
-## Features
-
-✨ **Modern Scala Stack**
-- Scala 3.8.1 with latest language features
-- SBT 1.12.2 build tool
-- Code formatting with Scalafmt
-- Code quality with Scalafix
-
-🔧 **Production Ready**
-- Docker support with multi-stage builds
-- Makefile for common development tasks
-- Comprehensive test setup (unit & integration)
-- Assembly plugin for fat JAR creation
-
-📦 **Rich Library Ecosystem**
-- **Streaming**: Apache Kafka, Kafka Streams
-- **HTTP**: Http4s for functional HTTP
-- **Configuration**: PureConfig for type-safe config
-- **JSON**: Jsoniter-scala for high-performance JSON
-- **Logging**: Logback with Logstash encoder
-- **Metrics**: Prometheus client
-- **Cloud**: AWS SDK support
-- **Testing**: ScalaTest, ScalaMock, Testcontainers
+An opinionated Scala 3 Giter8 template for modern Scala applications with batteries included for developing streaming applications with Apache Kafka and Kafka Streams.
 
 ## Quick Start
 
@@ -109,10 +85,10 @@ The template includes comprehensive test examples:
 Run tests:
 ```sh
 # Unit tests
-sbt test
+make test
 
 # Integration tests
-sbt integration/test
+make int-test
 
 # All tests
 make test && make int-test
