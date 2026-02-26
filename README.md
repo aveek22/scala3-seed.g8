@@ -70,64 +70,20 @@ make build
 make docker-build
 ```
 
+> **Note**: 
+> 1. Ensure you have Docker installed and running to use the `docker-build` command.
+> 2. The docker image will be tagged as `your-project:latest`.
+
 ## Testing
 
 The template includes comprehensive test examples:
 
 ### Unit Tests
-- **MainApplicationSpec**: Basic application testing
-- **GreetingControllerSpec**: Mock-based testing with ScalaMock
+- **MainApplicationTest**: Basic application testing
 
 ### Integration Tests
-- **KafkaIntegrationSpec**: Kafka testing with Testcontainers
-- **HttpRoutesIntegrationSpec**: HTTP4s route testing
+- **MainApplicationItTest**: Basic application testing
 
-Run tests:
-```sh
-# Unit tests
-make test
-
-# Integration tests
-make int-test
-
-# All tests
-make test && make int-test
-```
-
-## Code Quality
-
-### Formatting
-The template uses Scalafmt with Scala 3 dialect:
-```sh
-sbt scalafmtAll          # Format all code
-sbt scalafmtCheck        # Check formatting
-```
-
-### Linting
-Scalafix rules included:
-- OrganizeImports
-- RedundantSyntax
-- NoValInForComprehension
-- ExplicitResultTypes
-
-```sh
-sbt scalafixAll          # Apply fixes
-sbt "scalafixAll --check" # Check only
-```
-
-## Docker Support
-
-Build and run with Docker:
-```sh
-# Build the assembly JAR
-sbt assembly
-
-# Build Docker image
-docker build -t your-app:latest .
-
-# Run container
-docker run -p 8080:8080 your-app:latest
-```
 
 ## Customizing Dependencies
 
@@ -139,10 +95,6 @@ The template comes with a comprehensive set of dependencies. Edit `build.sbt` to
 Check latest versions at:
 - [Maven Repository](https://mvnrepository.com/)
 - [Maven Central](https://search.maven.org/)
-
-## License
-
-[Specify your license here]
 
 ## Contributing
 

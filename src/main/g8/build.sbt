@@ -6,7 +6,7 @@ ThisBuild / semanticdbEnabled := true
 ThisBuild / semanticdbVersion := scalafixSemanticdb.revision
 ThisBuild / scalacOptions += "-Wunused:imports"
 
-// Comment out the libraries that you don't need, and add the ones you do need. 
+// Comment out the libraries that you don't need, and add the ones you do need.
 // You can find the latest versions on https://mvnrepository.com/ or https://search.maven.org/
 val kafka          = "4.0.0"
 val confluentKafka = "8.0.2"

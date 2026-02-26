@@ -1,21 +1,11 @@
 package $package$.config
 
-import pureconfig._
-import pureconfig.generic.derivation.default._
+import pureconfig.*
+import pureconfig.generic.derivation.default.*
 
-/**
- * Application configuration case classes
- * 
- * These case classes are automatically populated from application.conf
- * using PureConfig library.
- * 
- * Example usage:
- * {{{
- *   import pureconfig.ConfigSource
- *   
- *   val config = ConfigSource.default.loadOrThrow[AppConfig]
- *   println(s"Server running on \${config.server.host}:\${config.server.port}")
- * }}}
+/** Application configuration case classes
+ * These case classes are automatically populated from application.conf using PureConfig library.
+ *
  */
 case class AppConfig(
     name: String,
@@ -76,24 +66,23 @@ case class PrometheusConfig(
     port: Int
 ) derives ConfigReader
 
-/**
- * Configuration loader utility
+/** Configuration loader utility
  */
 object AppConfig:
-    import pureconfig.ConfigSource
-    
-    /**
-     * Load configuration from application.conf
-     * 
-     * @return AppConfig instance or throws exception if configuration is invalid
-     */
-    def load(): AppConfig =
-        ConfigSource.default.at("app").loadOrThrow[AppConfig]
-    
-    /**
-     * Load configuration with fallback for missing values
-     * 
-     * @return Either with error description or valid AppConfig
-     */
+  import pureconfig.ConfigSource
+
+  /** Load configuration from application.conf
+   *
+   * @return
+   *   AppConfig instance or throws exception if configuration is invalid
+   */
+  def load(): AppConfig =
+    ConfigSource.default.at("app").loadOrThrow[AppConfig]
+
+  /** Load configuration with fallback for missing values
+   *
+   * @return
+   *   Either with error description or valid AppConfig
+   */
     def loadSafe(): Either[pureconfig.error.ConfigReaderFailures, AppConfig] =
         ConfigSource.default.at("app").load[AppConfig]

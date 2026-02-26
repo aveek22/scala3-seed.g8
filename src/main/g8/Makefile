@@ -1,5 +1,4 @@
-PROJECT_NAME := $name$
-COMMIT_HASH := $(shell git rev-parse --short HEAD)
+PROJECT_NAME	:= $name$
 
 .PHONY: info lint compile test int-test build docker-build
 
@@ -35,5 +34,5 @@ build: compile
 docker-build: build
 	@echo "Building Docker image..."
 	@DOCKER_BUILDKIT=1 docker buildx build --no-cache \
-				--tag $(PROJECT_NAME):$(COMMIT_HASH) \
-				--platform linux/arm64 .
+		--tag \$(PROJECT_NAME):latest \
+		--platform linux/arm64 .
