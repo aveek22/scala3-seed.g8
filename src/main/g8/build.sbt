@@ -55,7 +55,10 @@ lazy val root = (project in file("."))
         assembly / mainClass       := Some("$package$.MainApplication"),
         assembly / assemblyJarName := "$name$-assembly.jar",
         publish / skip             := true,
-        libraryDependencies ++= applicationDependencies
+        libraryDependencies ++= applicationDependencies,
+        resolvers ++= Seq(
+          "confluent" at "https://packages.confluent.io/maven/"
+        )
     )
 
 lazy val integration = (project in file("it"))

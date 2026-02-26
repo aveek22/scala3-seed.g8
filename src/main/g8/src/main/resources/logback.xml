@@ -7,51 +7,13 @@
         </encoder>
     </appender>
 
-    <!-- JSON appender for production (structured logging) -->
-    <appender name="JSON_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
-        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
-            <includeMdcKeyName>requestId</includeMdcKeyName>
-            <includeMdcKeyName>userId</includeMdcKeyName>
-            <includeMdcKeyName>traceId</includeMdcKeyName>
-            <fieldNames>
-                <timestamp>timestamp</timestamp>
-                <version>version</version>
-                <message>message</message>
-                <logger>logger</logger>
-                <thread>thread</thread>
-                <level>level</level>
-            </fieldNames>
-        </encoder>
-    </appender>
-
-    <!-- Async appender for better performance -->
-    <appender name="ASYNC_JSON" class="ch.qos.logback.classic.AsyncAppender">
-        <queueSize>512</queueSize>
-        <discardingThreshold>0</discardingThreshold>
-        <appender-ref ref="JSON_CONSOLE" />
-    </appender>
-
-    <!-- Use environment variable to switch between formats -->
-    <if condition='property("LOG_JSON_FORMAT").equals("true")'>
-        <then>
-            <root level="\${LOG_LEVEL:-INFO}">
-                <appender-ref ref="ASYNC_JSON" />
-            </root>
-        </then>
-        <else>
-            <root level="\${LOG_LEVEL:-INFO}">
-                <appender-ref ref="CONSOLE" />
-            </root>
-        </else>
-    </if>
-
     <!-- Reduce noise from third-party libraries -->
     <logger name="org.apache.kafka" level="WARN" />
-    <logger name="org.apache.zookeeper" level="WARN" />
-    <logger name="kafka" level="WARN" />
-    <logger name="org.http4s" level="INFO" />
+    <logger name="org.http4s" level="WARN" />
     <logger name="software.amazon.awssdk" level="WARN" />
 
     <!-- Application logger - set to DEBUG for detailed logs -->
-    <logger name="$package$" level="\${APP_LOG_LEVEL:-INFO}" />
+    <logger name="$package$" level="DEBUG" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
 </configuration>

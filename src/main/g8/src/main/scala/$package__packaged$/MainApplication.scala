@@ -1,6 +1,6 @@
 package $package$
 
-import \$package\$.config.AppConfig
+import $package$.config.AppConfig
 import com.typesafe.scalalogging.LazyLogging
 
 /**
