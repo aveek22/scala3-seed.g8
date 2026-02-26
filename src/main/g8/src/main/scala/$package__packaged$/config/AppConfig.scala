@@ -84,5 +84,5 @@ object AppConfig:
    * @return
    *   Either with error description or valid AppConfig
    */
-    def loadSafe(): Either[pureconfig.error.ConfigReaderFailures, AppConfig] =
-        ConfigSource.default.at("app").load[AppConfig]
+  def loadSafe(): Either[pureconfig.error.ConfigReaderFailures, AppConfig] =
+    ConfigSource.default.at("app").load[AppConfig]
