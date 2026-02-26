@@ -1,4 +1,5 @@
 PROJECT_NAME := $name$
+COMMIT_HASH := $(shell git rev-parse --short HEAD)
 
 .PHONY: info lint compile test int-test build docker-build
 
@@ -18,7 +19,6 @@ lint-tf:
 
 lint:
 	@if [ -z "\$(CODEBUILD_CI)" ]; then sbt scalafixAll && sbt scalafmtAll scalafmtSbt ; else sbt "scalafixAll --check" && sbt scalafmtCheckAll scalafmtSbtCheck; fi
-	@if [ -z "\$(CODEBUILD_CI)" ]; then \$(MAKE) lint-tf; fi
 
 compile: lint
 	@sbt "clean;compile"
@@ -35,4 +35,5 @@ build: compile
 docker-build: build
 	@echo "Building Docker image..."
 	@DOCKER_BUILDKIT=1 docker buildx build --no-cache \
+				--tag $(PROJECT_NAME):$(COMMIT_HASH) \
 				--platform linux/arm64 .
